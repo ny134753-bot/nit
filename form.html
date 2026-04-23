@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admission Form</title>
+    <style>
+        :root {
+            --bg-1: #f7fbff;
+            --bg-2: #e4f2ff;
+            --card: #ffffff;
+            --primary: #0f4c81;
+            --primary-hover: #0c3d67;
+            --text: #1a2633;
+            --muted: #5c6b7a;
+            --border: #cfe2f3;
+            --focus: #2d81c4;
+            --success: #1f7a4f;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--text);
+            background: linear-gradient(135deg, var(--bg-1), var(--bg-2));
+            min-height: 100vh;
+            display: grid;
+            place-items: center;
+            padding: 24px;
+        }
+
+        .form-card {
+            width: min(900px, 100%);
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            box-shadow: 0 20px 40px rgba(15, 76, 129, 0.12);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(120deg, #0f4c81, #1d6fa8);
+            color: #fff;
+            padding: 22px 24px;
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 1.6rem;
+            letter-spacing: 0.3px;
+        }
+
+        .header p {
+            margin: 8px 0 0;
+            font-size: 0.95rem;
+            opacity: 0.95;
+        }
+
+        form {
+            padding: 22px 24px 26px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px 16px;
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .field.full {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            font-size: 0.92rem;
+            font-weight: 600;
+            color: #183047;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 10px 12px;
+            font-size: 0.95rem;
+            color: var(--text);
+            background: #fff;
+            outline: none;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        textarea {
+            min-height: 88px;
+            resize: vertical;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: var(--focus);
+            box-shadow: 0 0 0 3px rgba(45, 129, 196, 0.15);
+        }
+
+        .inline {
+            display: flex;
+            gap: 18px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .inline label {
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+        }
+
+        .inline input[type="radio"],
+        .inline input[type="checkbox"] {
+            width: auto;
+            margin: 0;
+        }
+
+        .footer {
+            margin-top: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .hint {
+            font-size: 0.85rem;
+            color: var(--muted);
+        }
+
+        .actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        button {
+            border: none;
+            border-radius: 10px;
+            padding: 10px 16px;
+            font-size: 0.94rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .btn-submit {
+            background: var(--primary);
+            color: #fff;
+        }
+
+        .btn-submit:hover {
+            background: var(--primary-hover);
+        }
+
+        .btn-reset {
+            background: #eef5fb;
+            color: #1c4462;
+            border: 1px solid #d3e5f5;
+        }
+
+        .success-note {
+            margin-top: 14px;
+            padding: 10px 12px;
+            border-radius: 10px;
+            background: #e9f8f0;
+            border: 1px solid #bfe9d0;
+            color: var(--success);
+            display: none;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 720px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            .header h1 {
+                font-size: 1.35rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <section class="form-card" aria-label="Student Admission Form">
+        <div class="header">
+            <h1>Student Admission Form</h1>
+            <p>Fill in all required details to apply for admission.</p>
+        </div>
+
+        <form id="admissionForm" action="#" method="post" novalidate>
+            <div class="grid">
+                <div class="field">
+                    <label for="fullName">Full Name *</label>
+                    <input type="text" id="fullName" name="fullName" placeholder="Enter full name" required>
+                </div>
+
+                <div class="field">
+                    <label for="fatherName">Father/Guardian Name *</label>
+                    <input type="text" id="fatherName" name="fatherName" placeholder="Enter guardian name" required>
+                </div>
+
+                <div class="field">
+                    <label for="dob">Date of Birth *</label>
+                    <input type="date" id="dob" name="dob" required>
+                </div>
+
+                <div class="field">
+                    <label for="gender">Gender *</label>
+                    <select id="gender" name="gender" required>
+                        <option value="">Select gender</option>
+                        <option value="male">Male</option>
+                        <option value="female">Female</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="email">Email Address *</label>
+                    <input type="email" id="email" name="email" placeholder="name@example.com" required>
+                </div>
+
+                <div class="field">
+                    <label for="phone">Phone Number *</label>
+                    <input type="tel" id="phone" name="phone" placeholder="10-digit mobile number" pattern="[0-9]{10}" required>
+                </div>
+
+                <div class="field">
+                    <label for="course">Course Applying For *</label>
+                    <select id="course" name="course" required>
+                        <option value="">Select course</option>
+                        <option value="bca">BCA</option>
+                        <option value="bba">BBA</option>
+                        <option value="bcom">B.Com</option>
+                        <option value="ba">B.A.</option>
+                        <option value="bsc">B.Sc</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="session">Academic Session *</label>
+                    <select id="session" name="session" required>
+                        <option value="">Select session</option>
+                        <option value="2026-27">2026-27</option>
+                        <option value="2027-28">2027-28</option>
+                    </select>
+                </div>
+
+                <div class="field full">
+                    <label>Mode of Study *</label>
+                    <div class="inline">
+                        <label for="regular">
+                            <input type="radio" id="regular" name="studyMode" value="regular" required>
+                            Regular
+                        </label>
+                        <label for="distance">
+                            <input type="radio" id="distance" name="studyMode" value="distance" required>
+                            Distance
+                        </label>
+                    </div>
+                </div>
+
+                <div class="field full">
+                    <label for="address">Address *</label>
+                    <textarea id="address" name="address" placeholder="Enter complete address" required></textarea>
+                </div>
+
+                <div class="field full">
+                    <label class="inline" for="agreement">
+                        <input type="checkbox" id="agreement" name="agreement" required>
+                        I confirm that the information provided is correct.
+                    </label>
+                </div>
+            </div>
+
+            <div class="footer">
+                <p class="hint">Fields marked with * are mandatory.</p>
+                <div class="actions">
+                    <button type="reset" class="btn-reset">Reset</button>
+                    <button type="submit" class="btn-submit">Submit Application</button>
+                </div>
+            </div>
+
+            <p class="success-note" id="successMessage">Form submitted successfully. We will contact you soon.</p>
+        </form>
+    </section>
+
+    <script>
+        const form = document.getElementById("admissionForm");
+        const successMessage = document.getElementById("successMessage");
+
+        form.addEventListener("submit", function (event) {
+            event.preventDefault();
+
+            if (!form.checkValidity()) {
+                form.reportValidity();
+                successMessage.style.display = "none";
+                return;
+            }
+
+            successMessage.style.display = "block";
+            form.reset();
+        });
+    </script>
+</body>
+</html>
